@@ -47,5 +47,31 @@ public class ProductTest {
 		p2.setStock(30);
 		assertEquals(30, p2.getStock());
 	}
+	
+	@Test
+	void decreasesStockByRequestedQuantity() {
+	    Product beer = new Product("ビール", 500, 10);
+
+	    beer.decreaseStock(3);
+
+	    assertEquals(7, beer.getStock());
+	}
+
+	@Test
+	void allowsStockToReachZero() {
+	    Product beer = new Product("ビール", 500, 10);
+
+	    beer.decreaseStock(10);
+
+	    assertEquals(0, beer.getStock());
+	}
+
+	@Test
+	void rejectsQuantityGreaterThanStock() {
+	    Product beer = new Product("ビール", 500, 10);
+
+	    assertThrows(IllegalArgumentException.class, () -> beer.decreaseStock(11));
+	    assertEquals(10, beer.getStock());
+	}
 
 }
