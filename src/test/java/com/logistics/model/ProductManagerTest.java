@@ -28,5 +28,20 @@ public class ProductManagerTest {
 		//テスト「商品リスト内は空か？」
 		assertTrue(manager.getProducts().isEmpty());
 	}
+	
+	@Test
+	void returnsOnlyProductsWithExactName() {
+		ProductManager manager = new ProductManager();
+		Product beer = new Product("ビール", 500, 10);
+		Product blackBeer = new Product("黒ビール", 600, 5);
+		manager.addProduct(beer);
+		manager.addProduct(blackBeer);
+		
+		List<Product> matchingProducts = manager.findProductsByName("ビール");
+		
+		//テスト：商品名を検索
+		assertEquals(1, matchingProducts.size());
+		assertSame(beer, matchingProducts.get(0));
+	}
 
 }
