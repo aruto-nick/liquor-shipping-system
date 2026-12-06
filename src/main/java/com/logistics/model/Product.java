@@ -42,5 +42,17 @@ public class Product {
 	public void setStock(int stock) {
 		this.stock = stock;
 	}
+	
+	public void decreaseStock(int quantity) {
+	    if (quantity <= 0) {
+	        throw new IllegalArgumentException("出荷数量は1以上である必要があります");
+	    }
+
+	    if (quantity > this.stock) {
+	        throw new IllegalArgumentException("出荷数量が在庫数を超えています");
+	    }
+
+	    this.stock -= quantity;
+	}
 
 }
